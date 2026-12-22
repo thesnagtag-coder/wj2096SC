@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>The Infant Safety Check - SafeLife by The Snag Tag</title>
+<meta name="description" content="8 real checks from the SafeLife Infant system. Free, about 5 minutes, no signup.">
+<style>
+:root{
+  --accent:#0EA5E9; --accent-dark:#0369A1; --accent-rgb:14,165,233;
+}
+body[data-mode="light"], body{
+  --bg:#F9F6F0; --surface:#FFFFFF; --surface-2:#EDE6D6; --tile:#F9F6F0;
+  --ink:#0D1B2A; --ink-mid:#3A4A5C; --ink-soft:#6B7A8D; --line:#E4DBC8;
+  --navy:#0D1B2A; --navy-2:#132335;
+  --safe:#15803D; --safe-bg:#E7F5EC;
+  --flag:#B45309; --flag-bg:#FDF1DF;
+}
+body[data-mode="dark"]{
+  --bg:#0B1420; --surface:#13202F; --surface-2:#1C2C3E; --tile:#0F1A28;
+  --ink:#EDF2F7; --ink-mid:#B7C4D1; --ink-soft:#8194A7; --line:#243549;
+  --navy:#0D1B2A; --navy-2:#0A1622;
+  --safe:#4ADE80; --safe-bg:#122A1C;
+  --flag:#FBBF6B; --flag-bg:#2E2311;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  transition:background .25s,color .25s;
+}
+h1,h2,h3,h4{font-family:'Sora',Inter,sans-serif; margin:0}
+::selection{background:rgba(var(--accent-rgb),.35)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+.topbar{
+  background:linear-gradient(135deg,var(--navy),var(--navy-2)); color:#fff;
+  padding:12px 18px; display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:20; box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+.topbar-left{display:flex; align-items:center; gap:10px}
+.topbar-logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;flex:none}
+.topbar-logo svg{width:18px;height:18px;stroke:#0D1B2A}
+.topbar-name{font-weight:700; font-size:16px; letter-spacing:-.2px}
+.topbar-name span{color:var(--accent)}
+.topbar-sub{font-size:11px; color:rgba(255,255,255,.6); font-weight:500}
+.topbar-tools{display:flex; gap:6px}
+.tool-btn{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16); color:#fff; border-radius:8px; padding:7px 10px; font-size:13px; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:5px}
+.tool-btn:hover{background:rgba(255,255,255,.17)}
+
+.progress-wrap{position:sticky; top:56px; z-index:19; background:var(--bg); padding:10px 18px 8px; border-bottom:1px solid var(--line)}
+.progress-track{height:6px; background:var(--surface-2); border-radius:99px; overflow:hidden; max-width:640px; margin:0 auto}
+.progress-fill{height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-dark)); border-radius:99px; transition:width .35s ease; width:0%}
+.progress-label{max-width:640px; margin:6px auto 0; font-size:12px; color:var(--ink-soft); font-weight:600; display:flex; justify-content:space-between}
+
+main{max-width:640px; margin:0 auto; padding:28px 20px 90px}
+.screen{display:none; animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+
+.hook-badge{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); color:var(--flag); font-weight:700; font-size:12.5px; padding:5px 12px; border-radius:99px; margin-bottom:18px}
+.hook h1{font-size:clamp(1.7rem,6vw,2.3rem); line-height:1.15; margin-bottom:14px}
+.hook h1 em{font-style:normal; color:var(--accent-dark)}
+body[data-mode="dark"] .hook h1 em{color:var(--accent)}
+.hook p.lede{font-size:1.05rem; color:var(--ink-mid); margin-bottom:22px}
+.hook-facts{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:26px}
+.hook-fact{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 10px; text-align:center}
+.hook-fact .n{font-family:'Sora',sans-serif; font-size:1.4rem; font-weight:700; color:var(--accent-dark)}
+body[data-mode="dark"] .hook-fact .n{color:var(--accent)}
+.hook-fact .t{font-size:11.5px; color:var(--ink-soft); font-weight:600; margin-top:2px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:12px; padding:15px 22px; font-size:16px; font-weight:700; cursor:pointer;
+  border:none; width:100%; text-align:center;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-dark)); color:#fff; box-shadow:0 4px 14px rgba(var(--accent-rgb),.35)}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-ghost{background:var(--surface); color:var(--ink); border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-sm{padding:10px 16px; font-size:14px; width:auto}
+.hint-row{display:flex; align-items:center; gap:8px; margin-top:14px; font-size:13px; color:var(--ink-soft); justify-content:center}
+
+.choose-card{background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:18px 18px; margin-bottom:12px; cursor:pointer; transition:border-color .15s}
+.choose-card:hover{border-color:var(--accent)}
+.choose-card .cc-label{font-family:'Sora',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:3px}
+.choose-card .cc-range{font-size:13px; color:var(--ink-soft); font-weight:600}
+
+.zone-chip{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); color:var(--ink-mid); font-weight:700; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; padding:5px 11px; border-radius:99px; margin-bottom:16px}
+.zone-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-dark)}
+body[data-mode="dark"] .zone-chip .dot{background:var(--accent)}
+
+.check-card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px 22px; box-shadow:0 2px 12px rgba(13,27,42,.06)}
+.check-card .verb{font-size:12.5px; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px}
+body[data-mode="dark"] .check-card .verb{color:var(--accent)}
+.check-card h2{font-size:1.35rem; line-height:1.3; margin-bottom:10px}
+.check-card .prompt{font-size:1rem; color:var(--ink-mid); margin-bottom:20px}
+.check-card .prompt strong{color:var(--ink)}
+.opts{display:flex; flex-direction:column; gap:10px; margin-bottom:4px}
+.opt{
+  display:flex; align-items:center; gap:12px; background:var(--tile); border:1.5px solid var(--line);
+  border-radius:12px; padding:14px 16px; cursor:pointer; font-size:15px; font-weight:600; color:var(--ink);
+  transition:border-color .15s, background .15s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt .ic{width:22px;height:22px;border-radius:50%;border:2px solid var(--line); flex:none; display:flex;align-items:center;justify-content:center; font-size:13px; font-weight:800; color:transparent}
+.opt.selected{border-color:var(--accent-dark)}
+body[data-mode="dark"] .opt.selected{border-color:var(--accent)}
+.opt.selected.safe{background:var(--safe-bg); border-color:var(--safe)}
+.opt.selected.safe .ic{border-color:var(--safe); color:var(--safe)}
+.opt.selected.flag{background:var(--flag-bg); border-color:var(--flag)}
+.opt.selected.flag .ic{border-color:var(--flag); color:var(--flag)}
+.change-hint{font-size:12.5px; color:var(--ink-soft); margin:10px 0 0}
+
+.reveal{margin-top:18px; border-radius:12px; padding:16px 18px; border-left:4px solid var(--accent-dark); background:var(--surface-2); display:none}
+body[data-mode="dark"] .reveal{border-left-color:var(--accent)}
+.reveal.show{display:block; animation:fade .3s ease}
+.reveal .rk{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-dark); margin-bottom:6px}
+body[data-mode="dark"] .reveal .rk{color:var(--accent)}
+.reveal.good{border-left-color:var(--safe); background:var(--safe-bg)}
+.reveal.good .rk{color:var(--safe)}
+.reveal.bad{border-left-color:var(--flag); background:var(--flag-bg)}
+.reveal.bad .rk{color:var(--flag)}
+.reveal p{margin:0 0 8px; font-size:14.5px; color:var(--ink-mid)}
+.reveal p:last-child{margin-bottom:0}
+.reveal .src{font-size:12.5px; color:var(--ink-soft); font-style:italic}
+
+.nav-row{display:flex; gap:10px; margin-top:22px}
+.nav-row .btn{flex:1}
+.nav-back{background:transparent; color:var(--ink-soft); border:none; font-size:13px; font-weight:600; cursor:pointer; padding:8px; margin-top:10px; width:100%; text-align:center}
+
+.result-head{text-align:center; margin-bottom:24px}
+.result-head .kicker{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft)}
+.result-head h1{font-size:1.8rem; margin:8px 0 4px}
+.result-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:22px 0 26px}
+.rstat{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 8px; text-align:center}
+.rstat .n{font-family:'Sora',sans-serif; font-size:1.9rem; font-weight:700}
+.rstat.total .n{color:var(--ink)}
+.rstat.safe .n{color:var(--safe)}
+.rstat.flag .n{color:var(--flag)}
+.rstat .t{font-size:11.5px; color:var(--ink-soft); font-weight:600; margin-top:2px}
+
+.zone-bars{display:flex; flex-direction:column; gap:10px; margin-bottom:26px}
+.zbar-row{display:flex; align-items:center; gap:10px}
+.zbar-label{width:132px; flex:none; font-size:12.5px; font-weight:600; color:var(--ink-mid); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.zbar-track{flex:1; height:9px; background:var(--surface-2); border-radius:99px; overflow:hidden}
+.zbar-fill{height:100%; border-radius:99px; background:var(--safe)}
+.zbar-fill.partial{background:var(--flag)}
+.zbar-count{width:38px; flex:none; text-align:right; font-size:12.5px; font-weight:700; color:var(--ink-soft)}
+
+.section-h{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); margin:26px 0 12px}
+.finding{display:flex; gap:12px; padding:13px 0; border-bottom:1px solid var(--line)}
+.finding:last-child{border-bottom:none}
+.finding .fic{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.finding.flag .fic{background:var(--flag-bg); color:var(--flag)}
+.finding.safe .fic{background:var(--safe-bg); color:var(--safe)}
+.finding .ft{font-weight:700; font-size:14.5px; margin-bottom:2px}
+.finding .fd{font-size:13.5px; color:var(--ink-soft); line-height:1.5}
+
+.quickwin{background:var(--surface); border:1.5px solid var(--accent-dark); border-radius:16px; padding:20px; margin:8px 0 26px}
+body[data-mode="dark"] .quickwin{border-color:var(--accent)}
+.quickwin .qk{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-dark); margin-bottom:8px}
+body[data-mode="dark"] .quickwin .qk{color:var(--accent)}
+.quickwin h3{font-size:1.1rem; margin-bottom:8px}
+.quickwin p{font-size:14.5px; color:var(--ink-mid); margin:0}
+
+.bridge{background:linear-gradient(160deg,var(--navy),var(--navy-2)); color:#fff; border-radius:18px; padding:26px 22px; margin:10px 0 20px}
+.bridge .bk{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent)}
+.bridge h3{font-size:1.4rem; margin:8px 0 12px; line-height:1.3}
+.bridge p{font-size:14.5px; color:rgba(255,255,255,.82); margin:0 0 14px}
+.bridge .still{background:rgba(255,255,255,.07); border-radius:12px; padding:14px 16px; margin:14px 0}
+.bridge .still h4{font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; color:rgba(255,255,255,.55); margin-bottom:8px}
+.bridge .still ul{margin:0; padding-left:18px; font-size:13.5px; color:rgba(255,255,255,.85)}
+.bridge .still li{margin-bottom:5px}
+.bridge .btn-primary{margin-top:6px}
+.bridge .note{font-size:11.5px; color:rgba(255,255,255,.45); margin-top:10px; text-align:center}
+
+.restart-row{text-align:center; margin-top:8px}
+.restart-row button{background:none; border:none; color:var(--ink-soft); font-size:13px; font-weight:600; text-decoration:underline; cursor:pointer}
+
+.disclaimer{font-size:12px; color:var(--ink-soft); text-align:center; margin-top:30px; padding-top:18px; border-top:1px solid var(--line); line-height:1.6}
+</style>
+</head>
+<body data-mode="light">
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0D1B2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M6.8 20.5v-3.2a5.2 5.2 0 0 1 10.4 0v3.2"/></svg></span>
+    <div>
+      <div class="topbar-name">Safe<span>Life</span></div>
+      <div class="topbar-sub">by The Snag Tag &middot; Infant Safety Check</div>
+    </div>
+  </div>
+  <div class="topbar-tools">
+    <button class="tool-btn" id="modeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</div>
+
+<div class="progress-wrap" id="progressWrap" style="display:none">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label"><span id="progressText">Check 1</span><span id="progressPct">0%</span></div>
+</div>
+
+<main>
+
+  <section class="screen active" id="screen-hook">
+    <div class="hook">
+      <span class="hook-badge">🍼 For parents of a baby under 12 months</span>
+      <h1>Your baby changes every week. Does your home <em>keep up?</em></h1>
+      <p class="lede">Real checks, pulled from The Snag Tag's own SafeLife Infant system. No signup, no fear-mongering - just a fast, honest look at today.</p>
+      <div class="hook-facts">
+        <div class="hook-fact"><div class="n">8</div><div class="t">real checks</div></div>
+        <div class="hook-fact"><div class="n">~5</div><div class="t">minutes</div></div>
+        <div class="hook-fact"><div class="n">Free</div><div class="t">to start</div></div>
+      </div>
+      <button class="btn btn-primary" id="startBtn" type="button">Start the Check &rarr;</button>
+      <div class="hint-row">Free. No account. Your answers stay on this device.</div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-check">
+    <span class="zone-chip"><span class="dot"></span><span id="chkZone">Zone</span></span>
+    <div class="check-card">
+      <div class="verb" id="chkVerb">Check</div>
+      <h2 id="chkTitle"></h2>
+      <p class="prompt" id="chkPrompt"></p>
+      <div class="opts" id="chkOpts"></div>
+      <p class="change-hint">Pick either one - you can change your answer any time before you move on.</p>
+      <div class="reveal" id="chkReveal">
+        <div class="rk" id="revealKicker">Here's what actually matters</div>
+        <p id="revealWhy"></p>
+        <p id="revealHow"></p>
+        <p class="src" id="revealSrc"></p>
+      </div>
+      <div class="nav-row" id="chkNavRow" style="display:none">
+        <button class="btn btn-primary" id="chkNextBtn" type="button">Next check &rarr;</button>
+      </div>
+    </div>
+    <button class="nav-back" id="chkBackBtn" type="button">&larr; back</button>
+    <button class="nav-back" id="chkRestartBtn" type="button" style="opacity:.65">Start this check over</button>
+  </section>
+
+  <section class="screen" id="screen-result">
+    <div class="result-head">
+      <div class="kicker">Your Infant Safety Check</div>
+      <h1 id="resultHeadline">Here's what you found</h1>
+    </div>
+
+    <div class="result-stats">
+      <div class="rstat total"><div class="n" id="statTotal">0</div><div class="t">checked today</div></div>
+      <div class="rstat safe"><div class="n" id="statSafe">0</div><div class="t">already sorted</div></div>
+      <div class="rstat flag"><div class="n" id="statFlag">0</div><div class="t">need attention</div></div>
+    </div>
+
+    <div class="zone-bars" id="zoneBars"></div>
+
+    <div class="section-h">What to check today</div>
+    <div id="findingsFlag"></div>
+
+    <div class="section-h">Already sorted</div>
+    <div id="findingsSafe"></div>
+
+    <div class="quickwin" id="quickwin">
+      <div class="qk">&#9889; Quick win - do this now, free</div>
+      <h3 id="qwTitle"></h3>
+      <p id="qwBody"></p>
+    </div>
+
+    <div class="bridge">
+      <div class="bk">The complete system</div>
+      <h3 id="bridgeHeadline">You found the gaps. Here's what closes them.</h3>
+      <p id="bridgeBody"></p>
+      <div class="still" id="bridgeStill">
+        <h4>Today's check opened part of the picture. Here's what's still closed:</h4>
+        <ul id="bridgeStillList"></ul>
+      </div>
+      <a class="btn btn-primary" id="proBtn" href="#" target="_blank" rel="noopener">Get the complete PRO system &rarr;</a>
+      <div class="note">One-time purchase. Any device, no subscription.</div>
+      <button class="btn btn-ghost" id="saveResultsBtn" type="button" style="margin-top:12px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff">Not ready yet? Save my results instead &rarr;</button>
+      <div class="note">Downloads a copy of exactly what you found today, free, no email needed. Nothing here disappears - but nothing reminds you either, so keep it somewhere you'll see it.</div>
+    </div>
+
+    <div class="restart-row"><button id="restartBtn" type="button">&#8634; Start the check again</button></div>
+
+    <div class="restart-row" style="margin-top:14px"><a href="https://thesnagtag.com/" style="color:var(--ink-soft);font-size:13px;font-weight:600">More free checks at thesnagtag.com</a></div>
+
+    <div class="disclaimer">This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional - not medical advice. Always use your own judgement and consult a health visitor, midwife or doctor for concerns specific to your situation.</div>
+  </section>
+
+</main>
+
+<script>
+const PRODUCTS = {
+  "infant": {
+    "label": "Infant",
+    "ageRange": "0 to 12 months",
+    "accent": "#14B8A6",
+    "accentDark": "#0D9488",
+    "heroTitle": "Infant Safety - 0 to 12 Months",
+    "gumroadUrl": "https://snagtag.gumroad.com/l/Infant_PRO",
+    "checks": [
+      {
+        "zone": "Bedroom & Sleep Safety",
+        "verb": "Go check",
+        "title": "Does baby's mattress spring back when you press it?",
+        "prompt": "A soft or sagging mattress can envelop a baby's face - second-hand mattresses carry <strong>up to 3× higher SIDS risk</strong>.",
+        "yes": "Yes, it springs back",
+        "no": "Not sure",
+        "why": "A soft or sagging mattress can envelop a baby's face, causing rebreathing of exhaled CO₂ or airway obstruction. Second-hand mattresses carry up to 3× higher SIDS risk (Blair et al., BMJ 1999).",
+        "how": "Purchase a new, firm, flat mattress specifically sized for your cot (no gaps larger than 25mm (1 in)). It should be waterproof or have a waterproof cover. Avoid memory foam or quilted mattresses for infants.",
+        "standard": "BS EN 1130 (cot safety); Lullaby Trust mattress guidance; gap between mattress and cot sides must not exceed 25mm (1 in) per BS EN 716-1.",
+        "tip": "Press the mattress firmly - it should spring back immediately. If it keeps the impression of your hand, it's too soft for safe infant sleep.",
+        "src": "Source: SafeLife Infant PRO, I02 - Firm, Flat, Waterproof Mattress"
+      },
+      {
+        "zone": "Kitchen & Feeding Safety",
+        "verb": "Go check",
+        "title": "Do you know why 70°C (158°F) water actually matters for formula?",
+        "prompt": "Water below 70°C (158°F) can't kill <strong>Cronobacter sakazakii</strong>, which can cause meningitis in newborns.",
+        "yes": "Yes, every bottle",
+        "no": "I didn't know that",
+        "why": "Powdered infant formula is not sterile. Cronobacter sakazakii can cause meningitis and sepsis with high mortality in newborns. NHS and WHO specify formula must be made with water at 70°C (158°F) minimum.",
+        "how": "Boil fresh tap water and allow to cool for no more than 30 minutes (stays above 70°C (158°F)). Add water to bottle first, then formula. Test temperature on wrist. Discard unused formula within 2 hours. Sterilise all equipment until baby is 12 months.",
+        "standard": "NHS Start4Life formula guide; WHO safe preparation of infant formula 2007; 70°C (158°F) minimum water temperature.",
+        "tip": "Use a kettle with a temperature-hold function set to 70°C (158°F), or a perfect-prep machine (check it reaches 70°C (158°F)). Never use a microwave to heat formula.",
+        "src": "Source: SafeLife Infant PRO, I15 - Formula Preparation - 70°C (158°F) Minimum"
+      },
+      {
+        "zone": "Kitchen & Feeding Safety",
+        "verb": "Think back",
+        "title": "Has honey ever touched baby's food, dummy, or gums?",
+        "prompt": "Honey can carry <strong>Clostridium botulinum</strong> spores - dangerous for any baby under 12 months.",
+        "yes": "No, never",
+        "no": "I wasn't sure",
+        "why": "Honey can contain Clostridium botulinum spores. In babies under 12 months, the immature gut allows bacteria to germinate and produce botulinum toxin - causing infant botulism, which can cause progressive paralysis and is life-threatening.",
+        "how": "NEVER give honey to babies under 12 months - not in porridge, on dummies, in home remedies, or in baked goods. From 12 months, honey in food is safe.",
+        "standard": "NHS guidance: no honey before 12 months; UKHSA infant botulism guidance; FDA honey warning.",
+        "tip": "Put a sticky note on your honey jar: \"NOT FOR BABIES UNDER 12 MONTHS.\" Share this with grandparents and any carer who prepares food.",
+        "src": "Source: SafeLife Infant PRO, I20 - Honey - Never Before 12 Months"
+      },
+      {
+        "zone": "Bathroom & Bathing Safety",
+        "verb": "Think back",
+        "title": "Have you ever stepped away because baby was 'in the bath seat'?",
+        "prompt": "Bath seats and rings are <strong>comfort devices, not safety devices</strong> - they can tip and let baby fall face-down.",
+        "yes": "No, I stay right there",
+        "no": "I've done that",
+        "why": "Bath seats, rings, and inflatable supports are COMFORT devices, not safety devices. They can tip over, allowing baby to fall face-down in the water. Bath seats can give a false sense of security - never leave a baby in one, even for a moment (US CPSC).",
+        "how": "If you use a bath seat or support, you must still maintain full physical supervision - within arm's reach at all times. Never use a bath seat as a substitute for supervision.",
+        "standard": "CAPT bath seat guidance; CPSC (US) multiple recalls of bath seats; Lullaby Trust bath safety guidance.",
+        "tip": "Think of a bath seat like a high chair tray - it's not a seatbelt. Supervision is the only true safety device in the bath.",
+        "src": "Source: SafeLife Infant PRO, I31 - Bath Seats Are NOT Safety Devices"
+      },
+      {
+        "zone": "Emotional Bonding & Safeguarding",
+        "verb": "Think back",
+        "title": "Do you have a plan for when the crying won't stop?",
+        "prompt": "Abusive Head Trauma most often happens during 'purple crying' - <strong>put baby down and walk away</strong> is the safe response.",
+        "yes": "Yes, I have a plan",
+        "no": "Not really",
+        "why": "Abusive Head Trauma (AHT) has a mortality of 20-25% and causes severe disability in many survivors. It most commonly occurs during \"purple crying\" (2-5 months). The mechanism is violent shaking causing axonal shearing and subdural haematoma. Never shake a baby.",
+        "how": "If you feel close to losing control: put baby down safely on their back in the cot, walk away, and take 10 deep breaths or call for help. Call a parent-support or child-protection helpline - save yours in this app's cheat sheet.",
+        "standard": "RCPCH AHT clinical guidelines; \"Period of Purple Crying\" educational programme (NCSBS); NICE CG89 safeguarding children.",
+        "tip": "Write your parent-support helpline number on the fridge from day one (and save it in this app's cheat sheet). Normalise using it. Any carer can call if they're struggling - that's exactly what it's there for.",
+        "src": "Source: SafeLife Infant PRO, I43 - Shaken Baby Syndrome - Awareness & Prevention"
+      },
+      {
+        "zone": "Outdoor & Community Safety",
+        "verb": "Go check",
+        "title": "Is your garden pond covered before baby gets mobile?",
+        "prompt": "A child can drown in less than <strong>5cm (2 in) of water</strong> - ponds, water butts, and paddling pools all count.",
+        "yes": "Yes, it's covered",
+        "no": "Not yet",
+        "why": "A child can drown in less than 5cm (2 in) of water. Garden ponds, water butts, paddling pools, and plant pot saucers can all be drowning hazards. Many common garden plants are toxic: foxglove, laburnum, yew, monkshood.",
+        "how": "Cover or fence pond with rigid mesh secured at the edges. Cover water butt with lockable lid. Empty paddling pools after each use and store inverted. Identify and remove or fence off toxic plants. Supervise all outdoor time.",
+        "standard": "CAPT garden safety guidance; ROSPA drowning prevention; RHS toxic plants guide; rigid mesh cover: mesh no wider than 25mm (1 in).",
+        "tip": "If you have a garden pond, cover it with rigid mesh NOW - before baby is mobile. Mesh covers are available at garden centres for a small cost.",
+        "src": "Source: SafeLife Infant PRO, I61 - Garden Safety - Ponds, Water Features & Toxic Plants"
+      },
+      {
+        "zone": "Car Seats & Travel Safety",
+        "verb": "Go check",
+        "title": "Is your baby still rear-facing at every drive?",
+        "prompt": "Rear-facing spreads crash force across baby's whole back - it's <strong>5× safer</strong> for children under 4.",
+        "yes": "Yes, always rear-facing",
+        "no": "We turned them early",
+        "why": "In a frontal crash (~70% of serious accidents), a rear-facing seat spreads deceleration force across the baby's entire back. A forward-facing seat puts the entire force through the harness straps, and the unsupported head whips violently forward - risking cervical spine injury. Rear-facing is 5× safer for children under 4.",
+        "how": "Keep baby rear-facing for as long as possible - minimum 15 months per i-Size, ideally until they exceed the seat's height or weight limit (which may be 87cm (34 in) or 13kg (29 lb)). Many modern rear-facing seats accommodate children to 4 years.",
+        "standard": "UN R129 minimum 15 months rear-facing; Swedish rear-facing research (Chalmers University); NHTSA rear-facing guidance; RoSPA car seat guidance.",
+        "tip": "Rear-facing is not about comfort preference - it's about physics. Baby can still see out the rear window, and is dramatically safer than facing forward.",
+        "src": "Source: SafeLife Infant PRO, I72 - Rear-Facing Until At Least 15 Months"
+      },
+      {
+        "zone": "Car Seats & Travel Safety",
+        "verb": "Go check",
+        "title": "Has a puffer coat ever gone under the harness?",
+        "prompt": "Bulky coats compress in a crash, creating <strong>inches of slack</strong> the pinch test won't catch through fabric.",
+        "yes": "No, thin clothes only",
+        "no": "It's happened",
+        "why": "A loose harness is as dangerous as no harness. In a crash, a loose harness allows too much forward movement. The \"pinch test\" is the standard check. Bulky coats compress in a crash, creating inches of slack in the harness.",
+        "how": "Harness at or below shoulder level for rear-facing infant. After buckling: tighten until you cannot pinch the webbing at the collarbone. NEVER use bulky coats under the harness - use a thin body suit and put a blanket on top. Straps must lie flat, not twisted.",
+        "standard": "NHTSA harness fit guidance; \"pinch test\" standard UK/US checking method; bulky coat danger: University of Michigan Transportation Research Institute.",
+        "tip": "Winter rule: harness over thin clothes, blanket on top. Puffer coats, snowsuits, and thick jackets are not for wearing in a car seat - ever.",
+        "src": "Source: SafeLife Infant PRO, I78 - Harness Fit - Pinch Test, No Coats Under Harness"
+      }
+    ]
+  }
+};
+const BRIDGE_STILL = {
+  "infant": [
+    "<strong>Weaning &amp; Solid Foods</strong> beyond honey - allergen introduction, choking-safe shapes and iron-rich meals.",
+    "Plus 76 more checks across all zones - teething, crawling hazards, immunisation tracking and more."
+  ]
+};
+const BEHAVIOUR_FIRST = {
+  "infant": [
+    1,
+    2,
+    3,
+    6
+  ]
+};
+
+const STORE_KEY = 'snagtag-wj2096SC-check';
+let state = { idx:0, answers:[], started:false, product:null };
+let CHECKS = [];
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){ const s = JSON.parse(raw); if(s && Array.isArray(s.answers)) state = s; }
+  }catch(e){}
+  if(state.product && PRODUCTS[state.product]) CHECKS = PRODUCTS[state.product].checks;
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+function hexToRgbStr(hex){
+  hex = hex.replace('#','');
+  const r = parseInt(hex.substring(0,2),16), g = parseInt(hex.substring(2,4),16), b = parseInt(hex.substring(4,6),16);
+  return r+','+g+','+b;
+}
+function applyProductTheme(key){
+  const p = PRODUCTS[key];
+  document.documentElement.style.setProperty('--accent', p.accent);
+  document.documentElement.style.setProperty('--accent-dark', p.accentDark);
+  document.documentElement.style.setProperty('--accent-rgb', hexToRgbStr(p.accent));
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('progressWrap').style.display = (id==='screen-check') ? 'block' : 'none';
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+}
+
+const PRODUCT_KEY = 'infant';
+function startCheck(){
+  state = { idx:0, answers:[], started:true, product:PRODUCT_KEY };
+  CHECKS = PRODUCTS[PRODUCT_KEY].checks;
+  saveState();
+  renderCheck(); show('screen-check');
+}
+
+function renderCheck(){
+  const i = state.idx;
+  const c = CHECKS[i];
+  document.getElementById('chkZone').textContent = c.zone;
+  document.getElementById('chkVerb').textContent = c.verb;
+  document.getElementById('chkTitle').textContent = c.title;
+  document.getElementById('chkPrompt').innerHTML = c.prompt;
+  document.getElementById('progressText').textContent = 'Check ' + (i+1) + ' of ' + CHECKS.length;
+  document.getElementById('progressPct').textContent = Math.round(((i)/CHECKS.length)*100) + '%';
+  document.getElementById('progressFill').style.width = ((i)/CHECKS.length*100) + '%';
+
+  const opts = document.getElementById('chkOpts');
+  opts.innerHTML = '';
+  const answered = state.answers[i] !== undefined && state.answers[i] !== null;
+
+  [['yes', c.yes, true], ['no', c.no, false]].forEach(([key,label,isSafe])=>{
+    const div = document.createElement('div');
+    div.className = 'opt';
+    const isSelected = answered && state.answers[i] === isSafe;
+    div.innerHTML = '<span class="ic">'+(isSelected ? '\u2713' : '')+'</span><span>'+label+'</span>';
+    if(isSelected) div.classList.add('selected', isSafe ? 'safe':'flag');
+    div.addEventListener('click', ()=>{
+      state.answers[i] = isSafe;
+      saveState();
+      renderCheck();
+      applyReveal(c, isSafe);
+      document.getElementById('chkNavRow').style.display = 'flex';
+      document.getElementById('chkNextBtn').textContent = (i === CHECKS.length-1) ? 'See my results \u2192' : 'Next check \u2192';
+    });
+    opts.appendChild(div);
+  });
+
+  const rv = document.getElementById('chkReveal');
+  if(answered){
+    applyReveal(c, state.answers[i]);
+    document.getElementById('chkNavRow').style.display = 'flex';
+    document.getElementById('chkNextBtn').textContent = (i === CHECKS.length-1) ? 'See my results \u2192' : 'Next check \u2192';
+  } else {
+    rv.classList.remove('show');
+    document.getElementById('chkNavRow').style.display = 'none';
+  }
+  document.getElementById('chkBackBtn').style.visibility = (i===0) ? 'hidden' : 'visible';
+}
+
+function applyReveal(c, isSafe){
+  const rv = document.getElementById('chkReveal');
+  rv.classList.add('show');
+  rv.classList.toggle('good', !!isSafe);
+  rv.classList.toggle('bad', !isSafe);
+  const kicker = document.getElementById('revealKicker');
+  const line1 = document.getElementById('revealWhy');
+  const line2 = document.getElementById('revealHow');
+  if(isSafe){
+    kicker.textContent = '\u2713 Good - that\'s sorted';
+    line1.textContent = 'That matches the standard: ' + c.standard;
+    line2.textContent = c.tip;
+  } else {
+    kicker.textContent = '\u26A0 Worth fixing - here\'s why';
+    line1.textContent = c.why;
+    line2.textContent = c.how;
+  }
+  document.getElementById('revealSrc').textContent = c.src;
+}
+
+document.getElementById('chkNextBtn').addEventListener('click', ()=>{
+  if(state.idx < CHECKS.length-1){
+    state.idx++; saveState(); renderCheck(); show('screen-check');
+  } else {
+    document.getElementById('progressFill').style.width = '100%';
+    renderResult(); show('screen-result');
+  }
+});
+document.getElementById('chkBackBtn').addEventListener('click', ()=>{
+  if(state.idx>0){ state.idx--; saveState(); renderCheck(); show('screen-check'); }
+});
+document.getElementById('chkRestartBtn').addEventListener('click', startCheck);
+
+document.getElementById('startBtn').addEventListener('click', startCheck);
+document.getElementById('restartBtn').addEventListener('click', startCheck);
+
+document.getElementById('saveResultsBtn').addEventListener('click', ()=>{
+  const p = PRODUCTS[state.product];
+  const safeItems = CHECKS.filter((c,i)=>state.answers[i]===true);
+  const flagItems = CHECKS.filter((c,i)=>state.answers[i]===false);
+  const dateStr = new Date().toLocaleDateString(undefined, {year:'numeric',month:'long',day:'numeric'});
+  const rowsFlag = flagItems.map(c=>'<div class="row flag"><strong>'+c.title.replace(/\?$/,'')+'</strong><span>'+c.how+'</span></div>').join('') || '<p style="color:#6B7A8D">Nothing flagged - every check today was already sorted.</p>';
+  const rowsSafe = safeItems.map(c=>'<div class="row safe"><strong>'+c.title.replace(/\?$/,'')+'</strong><span>'+c.tip+'</span></div>').join('') || '<p style="color:#6B7A8D">Nothing marked sorted yet.</p>';
+  const html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>My Results - '+dateStr+'</title>'
+    + '<style>body{font-family:-apple-system,Inter,sans-serif;background:#F9F6F0;color:#0D1B2A;max-width:640px;margin:0 auto;padding:32px 20px;line-height:1.6}'
+    + 'h1{font-family:Sora,sans-serif;font-size:1.5rem;margin:0 0 4px}p.sub{color:#6B7A8D;margin:0 0 26px;font-size:14px}'
+    + 'h2{font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:#6B7A8D;margin:26px 0 10px}'
+    + '.row{border-left:4px solid '+p.accent+';background:#fff;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px}'
+    + '.row.safe{border-left-color:#15803D}.row.flag{border-left-color:#B45309}'
+    + '.row strong{display:block;font-size:14.5px;margin-bottom:3px}.row span{font-size:13.5px;color:#3A4A5C}'
+    + '.cta{display:inline-block;margin-top:22px;background:linear-gradient(135deg,'+p.accent+','+p.accentDark+');color:#fff;font-weight:700;padding:13px 20px;border-radius:10px;text-decoration:none}'
+    + 'footer{margin-top:30px;padding-top:16px;border-top:1px solid #EDE6D6;font-size:11.5px;color:#8194A7}</style></head><body>'
+    + '<h1>My ' + p.label + ' Safety Check</h1><p class="sub">Saved '+dateStr+' &middot; SafeLife by The Snag Tag</p>'
+    + '<h2>Check today</h2>' + rowsFlag
+    + '<h2>Already sorted</h2>' + rowsSafe
+    + '<a class="cta" href="'+p.gumroadUrl+'" target="_blank" rel="noopener">Get SafeLife '+p.label+' PRO &rarr;</a>'
+    + '<footer>This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional - not medical advice. Saved locally to your device; nothing was sent anywhere.</footer>'
+    + '</body></html>';
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'infant-safety-check-results.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+});
+
+function renderResult(){
+  const p = PRODUCTS[state.product];
+  const total = CHECKS.length;
+  const safeCount = state.answers.filter(a=>a===true).length;
+  const flagCount = state.answers.filter(a=>a===false).length;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statSafe').textContent = safeCount;
+  document.getElementById('statFlag').textContent = flagCount;
+
+  document.getElementById('resultHeadline').textContent =
+    flagCount === 0 ? total + ' for ' + total + ' - genuinely well done' :
+    flagCount <= 2 ? 'Close. A couple of things to sort today' :
+    'You just found real gaps';
+
+  const zones = {};
+  CHECKS.forEach((c,i)=>{
+    if(!zones[c.zone]) zones[c.zone] = {safe:0,total:0};
+    zones[c.zone].total++;
+    if(state.answers[i]===true) zones[c.zone].safe++;
+  });
+  const zb = document.getElementById('zoneBars');
+  zb.innerHTML = '';
+  Object.keys(zones).forEach(z=>{
+    const d = zones[z];
+    const pct = Math.round((d.safe/d.total)*100);
+    const row = document.createElement('div');
+    row.className = 'zbar-row';
+    row.innerHTML = '<div class="zbar-label">'+z+'</div><div class="zbar-track"><div class="zbar-fill'+(pct<100?' partial':'')+'" style="width:'+pct+'%"></div></div><div class="zbar-count">'+d.safe+'/'+d.total+'</div>';
+    zb.appendChild(row);
+  });
+
+  const flagWrap = document.getElementById('findingsFlag');
+  const safeWrap = document.getElementById('findingsSafe');
+  flagWrap.innerHTML = ''; safeWrap.innerHTML = '';
+  if(flagCount===0){
+    flagWrap.innerHTML = '<p style="font-size:14px;color:var(--ink-soft)">Nothing flagged today - see the sorted list below.</p>';
+  }
+  CHECKS.forEach((c,i)=>{
+    const isSafe = state.answers[i]===true;
+    const div = document.createElement('div');
+    div.className = 'finding ' + (isSafe?'safe':'flag');
+    div.innerHTML = '<div class="fic">'+(isSafe?'\u2713':'!')+'</div><div><div class="ft">'+c.title.replace(/\?$/,'')+'</div><div class="fd">'+(isSafe? 'Sorted - keep it that way.' : c.how)+'</div></div>';
+    (isSafe ? safeWrap : flagWrap).appendChild(div);
+  });
+
+  const behaviourFirst = BEHAVIOUR_FIRST[state.product] || [];
+  let qwIndex = behaviourFirst.find(i => state.answers[i]===false);
+  if(qwIndex === undefined) qwIndex = CHECKS.findIndex((c,i)=>state.answers[i]===false);
+  if(qwIndex === undefined || qwIndex === -1) qwIndex = 1;
+  const qw = CHECKS[qwIndex];
+  document.getElementById('qwTitle').textContent = qw.title.replace(/\?$/,'');
+  document.getElementById('qwBody').textContent = qw.how;
+
+  const bridgeBody = flagCount === 0
+    ? 'You\'re sorted on all ' + total + ' of today\'s highest-stakes checks for the ' + p.label + ' stage. SafeLife ' + p.label + ' PRO covers many more checks across every zone - the quieter risks that don\'t announce themselves until something goes wrong.'
+    : 'Today\'s check found ' + flagCount + ' of the highest-stakes gaps for the ' + p.label + ' stage - the ones that cause real harm, not the small stuff. SafeLife ' + p.label + ' PRO is the complete system built to close every gap like these, not just the ones you saw today.';
+  document.getElementById('bridgeBody').textContent = bridgeBody;
+
+  const stillItems = BRIDGE_STILL[state.product] || [];
+  document.getElementById('bridgeStillList').innerHTML = stillItems.map(li=>'<li>'+li+'</li>').join('');
+
+  document.getElementById('proBtn').href = p.gumroadUrl;
+  document.getElementById('proBtn').textContent = 'Get SafeLife ' + p.label + ' PRO \u2192';
+}
+
+function applyMode(m){
+  document.body.setAttribute('data-mode', m);
+  document.getElementById('modeToggle').textContent = m==='dark' ? '\u2600\uFE0F' : '\uD83C\uDF19';
+  try{ localStorage.setItem(STORE_KEY+'-mode', m); }catch(e){}
+}
+document.getElementById('modeToggle').addEventListener('click', ()=>{
+  applyMode(document.body.getAttribute('data-mode')==='dark' ? 'light' : 'dark');
+});
+(function initMode(){
+  let m = 'light';
+  try{
+    m = localStorage.getItem(STORE_KEY+'-mode') || 'light';
+  }catch(e){}
+  applyMode(m);
+})();
+
+loadState();
+applyProductTheme(PRODUCT_KEY);
+if(state.started && state.product && state.idx < CHECKS.length && !(state.answers.length===CHECKS.length && state.answers.every(a=>a!==undefined))){
+  renderCheck(); show('screen-check');
+} else if(state.started && state.product && state.answers.length===CHECKS.length && state.answers.every(a=>a!==undefined && a!==null)){
+  renderResult(); show('screen-result');
+}
+</script>
+</body>
+</html>
